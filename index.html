@@ -67,6 +67,46 @@ body{font-family:'Proxima Nova',Montserrat,Arial,sans-serif;font-weight:300;colo
 .gate input{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #e0dccf;border-radius:8px;font-size:14px;margin:8px 0}
 .gate button{width:100%;padding:12px;background:#142719;color:#fff;border:0;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer}
 .gate .err{color:#ea5b26;min-height:1.4em;font-size:14px}
+.tf .pf-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0 16px}
+.tf .pf-card{text-align:left;padding:10px 12px;border-radius:12px;cursor:pointer;background:#fff;border:1px solid var(--color-border-line);font:inherit;color:inherit}
+.tf .pf-card.on{background:#f4f1ea;border:2px solid #1a3927;padding:9px 11px}
+.tf .pf-card b{display:block;font-size:13px}
+.tf .pf-card .n{display:block;font-family:'Abril Fatface',Georgia,serif;font-size:26px;line-height:1.2}
+.tf .pf-card small{display:block;white-space:pre-line;color:var(--color-fg-muted);font-size:11px;line-height:1.4}
+.tf .pf-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.tf .pf-head h3{font-family:'Abril Fatface',Georgia,serif;font-weight:400;font-size:20px;color:#1a3927;margin:0}
+.tf .pf-segrow{margin:12px 0 0}
+.tf .pf-seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:#f4f1ea;padding:3px;border-radius:8px}
+.tf .pf-seg button{border:0;background:transparent;padding:6px 12px;border-radius:6px;cursor:pointer;font:inherit;font-size:13px;color:inherit}
+.tf .pf-seg button.on{background:#fff;font-weight:700}
+.tf .pf-total{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.tf .pf-total .n{font-family:'Abril Fatface',Georgia,serif;font-size:40px;line-height:1}
+.tf .pf-total .tr{flex:1}
+.tf .pf-total .bar2{height:10px;border-radius:5px;background:#eceae4;overflow:hidden}
+.tf .pf-total .bar2>span{display:block;height:100%;border-radius:5px}
+.tf .pf-total small{display:block;margin-top:4px;color:var(--color-fg-muted);font-size:12px}
+.tf .pf-months{display:grid}
+.tf .pf-m{padding:24px 4px 8px;text-align:center;border-radius:8px;min-width:0}
+.tf .pf-m.alt{background:#f4f1ea}
+.tf .pf-plot{height:120px;position:relative}
+.tf .pf-100{position:absolute;left:0;right:0;border-top:1px dashed #b9b9b0}
+.tf .pf-bar{position:absolute;bottom:0;left:22%;right:22%;border-radius:4px 4px 0 0}
+.tf .pf-pct{position:absolute;left:0;right:0;font-size:13px;font-weight:700;line-height:1}
+.tf .pf-dash{position:absolute;bottom:0;left:0;right:0;font-size:13px;color:var(--color-fg-muted)}
+.tf .pf-mn{font-size:14px;font-weight:700;margin-top:8px}
+.tf .pf-ct{font-size:11px;color:var(--color-fg-muted);min-height:14px}
+.tf .pf-need{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.tf .pf-nb{background:#f4f1ea;border-radius:12px;padding:14px 16px}
+.tf .pf-nb h4{margin:0 0 2px;font-size:15px}
+.tf .pf-nb small{display:block;color:var(--color-fg-muted);font-size:12px;margin-bottom:10px}
+.tf .pf-nb small.pf-ms{margin:8px 0 0}
+.tf .pf-nr{display:grid;grid-template-columns:150px 1fr 44px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.tf .pf-nr .lb{color:var(--color-fg-muted)}
+.tf .pf-nr .tr2{height:12px;border-radius:6px;background:#fff;overflow:hidden}
+.tf .pf-nr .tr2>span{display:block;height:100%;border-radius:6px}
+.tf .pf-nr .vl{text-align:right;font-weight:700}
+.tf .pf-nb .vd{font-size:12px;font-weight:700;margin-top:8px}
+.tf .pf-key{font-size:11px;color:var(--color-fg-muted);margin-top:10px}
 </style>
 </head>
 <body>
@@ -99,15 +139,14 @@ body{font-family:'Proxima Nova',Montserrat,Arial,sans-serif;font-weight:300;colo
 <div class="tf">
   <section class="tiles">
     <div class="card tile"><div class="k">Systems sold, year to date</div><div class="big" data-f="ytd" data-fmt="int">—</div><div class="sub">Last year in total: <span data-f="last_year" data-fmt="int">—</span></div></div>
-    <div class="card tile"><div class="k">Share of full-year BoP '26-'27</div><div class="big" data-f="pct_fy" data-fmt="pct">—</div><div class="sub">BoP '26-'27: <span data-f="fy_budget" data-fmt="int">—</span> systems</div></div>
-    <div class="card tile"><div class="k">Versus BoP '26-'27, through <span data-f="thru_month" data-fmt="text">—</span></div><div class="big" data-f="pct_thru" data-fmt="pct">—</div><div class="sub"><span data-f="actual_thru" data-fmt="int">—</span> sold of <span data-f="budget_thru" data-fmt="int">—</span> forecast</div></div>
+    <div class="card tile"><div class="k">Share of full-year BoP '26-'27</div><div class="big" data-f="pct_fy" data-fmt="pct">—</div><div class="sub">BoP '26-'27: <span data-f="fy_budget" data-fmt="int">—</span> systems</div><div class="sub">PV I (12/26): <b data-f="pct_fy_pv" data-fmt="pct">—</b> of <span data-f="fy_forecast" data-fmt="int">—</span> systems</div></div>
+    <div class="card tile"><div class="k">Versus BoP '26-'27, through <span data-f="thru_month" data-fmt="text">—</span></div><div class="big" data-f="pct_thru" data-fmt="pct">—</div><div class="sub"><span data-f="actual_thru" data-fmt="int">—</span> sold of <span data-f="budget_thru" data-fmt="int">—</span> forecast</div><div class="sub">PV I: <b data-f="pct_thru_pv" data-fmt="pct">—</b> (<span data-f="actual_thru" data-fmt="int">—</span> of <span data-f="pv_thru" data-fmt="int">—</span>)</div></div>
     <div class="card tile"><div class="k">Full-year forecast (PV I, 12/26)</div><div class="big" data-f="fy_forecast" data-fmt="int">—</div><div class="sub"><span data-f="fc_gap" data-fmt="signed" data-tone="gap">—</span> versus BoP '26-'27</div></div>
   </section>
 
   <section class="card"><h2>Systems sold per month</h2><p class="muted">Sold per rep; lines show the forecasts.</p><div class="chart" id="chart_monthly"></div></section>
   <section class="card"><h2>Running total against forecast</h2><p class="muted">Cumulative systems sold. How the estimate is made is under Definitions.</p><div class="chart" id="chart_cum"></div></section>
-  <section class="card"><h2>By rep, per full year</h2><div id="reps_chart"></div></section>
-  <section class="card"><h2>By rep, per month</h2><p class="muted">Sold per month against the two forecasts. Each rep has its own scale.</p><div id="reps_months"></div></section>
+  <section class="card"><h2>Performance</h2><p class="muted">Sold per month as a percentage of the forecast for that month. Click a name to switch between the team and the reps.</p><div id="performance"></div></section>
 
   <details class="card">
     <summary>Definitions</summary>
@@ -173,7 +212,8 @@ function calcSummary(france) {
   const fyb = b.ytd != null ? b.ytd : sum(b, 12);
   const fyf = f.ytd != null ? f.ytd : sum(f, 12);
   const aT = full > 0 ? sum(a, full) : null, bT = full > 0 ? sum(b, full) : null;
-  return { ytd, fy_budget: fyb, pct_fy: fyb ? ytd / fyb : null, fy_forecast: fyf, fc_gap: fyf - fyb, last_year: l.eop != null ? l.eop : sum(l, 12), thru_month: full > 0 ? L[full - 1] : null, actual_thru: aT, budget_thru: bT, pct_thru: bT ? aT / bT : null };
+  const fT = full > 0 ? sum(f, full) : null;
+  return { pct_fy_pv: fyf ? ytd / fyf : null, pv_thru: fT, pct_thru_pv: fT ? aT / fT : null, ytd, fy_budget: fyb, pct_fy: fyb ? ytd / fyb : null, fy_forecast: fyf, fc_gap: fyf - fyb, last_year: l.eop != null ? l.eop : sum(l, 12), thru_month: full > 0 ? L[full - 1] : null, actual_thru: aT, budget_thru: bT, pct_thru: bT ? aT / bT : null };
 }
 
 function calcMonthly(france) {
@@ -460,13 +500,167 @@ function drawRepMonths(el, rows) {
 
 // ---------- start-up ----------
 let data = null;
+function calcPerformance(france) {
+    const M = ['jul','aug','sep','oct','nov','dec','jan','feb','mar','apr','may','jun'];
+    const L = ['Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun'];
+    const NAMES = {RAPHAEL: 'Raphaël', NICOLAS: 'Nicolas', PATRICE: 'Patrice', MAUD: 'Maud'};
+    const cur = (new Date().getMonth() + 6) % 12;
+    const n = Math.min(12, cur + 1);
+    const sum = (r, k) => M.slice(0, k).reduce((t, x) => t + (r[x] || 0), 0);
+    const yr = (r) => (r.ytd != null ? r.ytd : sum(r, 12));
+    const cells = (a, p) => L.slice(0, n).map((m, i) => ({ m, sold: a[M[i]] == null ? null : a[M[i]], target: p && p[M[i]] != null ? p[M[i]] : null }));
+    const out = [];
+    const team = france.filter((r) => r.scope === 'team');
+    const ta = team.find((r) => /^ACTUAL$/i.test(r.series));
+    const tb = team.find((r) => /^(BUDGET|FORECAST) BoP/i.test(r.series));
+    const tf = team.find((r) => /^(BUDGET|FORECAST) PV I/i.test(r.series));
+    if (ta && tb && tf) out.push({ name: 'Team', b: cells(ta, tb), p: cells(ta, tf), bt: [sum(ta, cur), sum(tb, cur)], pt: [yr(ta), yr(tf)], ptd: [sum(ta, cur), sum(tf, cur)], sold: yr(ta), fyb: yr(tb), fyp: yr(tf), done: cur, left: 12 - cur });
+    france.filter((r) => r.scope === 'rep_actual').forEach((r) => {
+      const bop = france.find((p) => p.scope === 'rep_plan' && p.rep === r.rep && /^((BUDGET|FORECAST) )?BoP/i.test(p.series));
+      const pv = france.find((p) => p.scope === 'rep_plan' && p.rep === r.rep && /^((BUDGET|FORECAST) )?PV I/i.test(p.series));
+      const hasBop = !!(bop && bop.ytd > 0);
+      const pvT = pv ? yr(pv) : 0;
+      out.push({ name: NAMES[r.rep] || r.rep.charAt(0) + r.rep.slice(1).toLowerCase(), b: hasBop ? cells(r, bop) : null, p: pv ? cells(r, pv) : null, bt: hasBop ? [sum(r, cur), sum(bop, cur)] : null, pt: pvT > 0 ? [yr(r), pvT] : null, ptd: pv ? [sum(r, cur), sum(pv, cur)] : null, sold: yr(r), fyb: hasBop ? yr(bop) : null, fyp: pvT > 0 ? pvT : null, done: cur, left: 12 - cur });
+    });
+    return out;
+}
+
+const pf = { sel: null, mode: 'b' };
+function drawPerformance(el, rows) {
+  if (!rows || !rows.length) { el.textContent = '—'; return; }
+  const col = (p) => (p >= 90 ? '#326345' : p >= 50 ? '#e0b04a' : '#d9483b');
+  const pct = (a, b) => (a != null && b > 0 ? Math.round(a / b * 100) : null);
+  const tp = (t) => (t ? pct(t[0], t[1]) : null);
+  const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  let sel = pf.sel && rows.some((x) => x.name === pf.sel) ? pf.sel : rows[0].name;
+  let mode = pf.mode;
+  const H = 120;
+  function render() {
+    pf.sel = sel; pf.mode = mode;
+    el.replaceChildren();
+    const fm = (v) => (v >= 10 ? Math.round(v) : Math.round(v * 10) / 10);
+    const segRow = mk('div', 'pf-segrow');
+    const seg = mk('div', 'pf-seg');
+    [['b', 'Performance versus BoP'], ['p', 'Performance versus PV I (12/26)'], ['n', 'Needed per month']].forEach(([k, t]) => {
+      const b = mk('button', mode === k ? 'on' : '', t); b.type = 'button';
+      b.onclick = () => { mode = k; render(); };
+      seg.append(b);
+    });
+    segRow.append(seg);
+    el.append(segRow);
+    const cards = mk('div', 'pf-cards');
+    rows.forEach((r) => {
+      let big, color, small, fs;
+      if (mode === 'b') {
+        const v = r.fyb ? pct(r.sold, r.fyb) : null;
+        big = v == null ? 'no BoP' : v + '%'; color = v == null ? '#8a8f86' : col(v);
+        small = r.fyb ? r.sold + ' of ' + r.fyb + ', full year' + (r.bt ? '\n' + r.bt[0] + ' of ' + r.bt[1] + ', to date' + (tp(r.bt) != null ? ' · ' + tp(r.bt) + '%' : '') : '') : 'no BoP set';
+      } else if (mode === 'p') {
+        const v = tp(r.pt);
+        big = v == null ? 'no PV I' : v + '%'; color = v == null ? '#8a8f86' : col(v);
+        small = r.pt ? r.pt[0] + ' of ' + r.pt[1] + ', full year' + (r.ptd ? '\n' + r.ptd[0] + ' of ' + r.ptd[1] + ', to date' + (tp(r.ptd) != null ? ' · ' + tp(r.ptd) + '%' : '') : '') : 'no PV I set';
+      } else {
+        if (r.fyp) {
+          const pace = r.done > 0 ? r.sold / r.done : 0;
+          const need = Math.max(0, (r.fyp - r.sold) / r.left);
+          const x = pace > 0 ? need / pace : null;
+          big = fm(need) + ' / month'; fs = '20px';
+          color = x == null ? '#d9483b' : (x <= 1.1 ? '#326345' : x <= 2 ? '#e0b04a' : '#d9483b');
+          small = 'needed per month for PV I\ncurrent pace: ' + fm(pace) + ' / month';
+        } else { big = 'no PV I'; color = '#8a8f86'; small = ''; }
+      }
+      if (big === 'no BoP' || big === 'no PV I') fs = '18px';
+      const b = mk('button', 'pf-card' + (r.name === sel ? ' on' : ''));
+      b.type = 'button';
+      b.append(mk('b', '', r.name));
+      const n = mk('span', 'n', big);
+      n.style.color = color;
+      if (fs) n.style.fontSize = fs;
+      b.append(n, mk('small', '', small));
+      b.onclick = () => { sel = r.name; if (!r.b && mode === 'b') mode = 'p'; render(); };
+      cards.append(b);
+    });
+    el.append(cards);
+    const r = rows.find((x) => x.name === sel) || rows[0];
+    const head = mk('div', 'pf-head');
+    head.append(mk('h3', '', r.name));
+    el.append(head);
+    if (mode === 'n') {
+      const f = (v) => (v >= 10 ? Math.round(v) : Math.round(v * 10) / 10);
+      const wrap = mk('div', 'pf-need');
+      [['BoP', r.fyb], ['PV I (12/26)', r.fyp]].forEach(([lab, tgt]) => {
+        const blk = mk('div', 'pf-nb');
+        blk.append(mk('h4', '', 'Versus ' + lab));
+        if (!tgt) { blk.append(mk('p', 'muted', 'No ' + lab + ' set for ' + r.name + '.')); wrap.append(blk); return; }
+        const pace = r.done > 0 ? r.sold / r.done : 0;
+        const need = Math.max(0, (tgt - r.sold) / r.left);
+        const mxv = Math.max(pace, need, 1);
+        const x = pace > 0 ? need / pace : null;
+        const c = x == null ? '#d9483b' : (x <= 1.1 ? '#326345' : x <= 2 ? '#e0b04a' : '#d9483b');
+        blk.append(mk('small', '', r.sold + ' of ' + tgt + ' sold, ' + Math.max(0, tgt - r.sold) + ' to go in ' + r.left + ' months'));
+        const row = (label, v, color) => {
+          const g2 = mk('div', 'pf-nr');
+          const tr2 = mk('div', 'tr2'); const fl = document.createElement('span');
+          fl.style.width = (v / mxv * 100) + '%'; fl.style.background = color; tr2.append(fl);
+          g2.append(mk('span', 'lb', label), tr2, mk('span', 'vl', f(v)));
+          return g2;
+        };
+        blk.append(row('Pace so far, per month', pace, '#89a087'), row('Needed per month', need, c));
+        const mc = r.p || r.b;
+        if (mc) blk.append(mk('small', 'pf-ms', 'Sold per month: ' + mc.map((x) => x.m + ' ' + (x.sold == null ? '–' : x.sold)).join(' · ')));
+        const vd = mk('div', 'vd', x == null ? 'No sales yet' : (x <= 1.1 ? 'On track at the current pace' : 'Needs ' + f(x) + ' times the current pace'));
+        vd.style.color = c; blk.append(vd);
+        wrap.append(blk);
+      });
+      el.append(wrap);
+      el.append(mk('div', 'pf-key', 'Pace so far = sold divided by the full months passed. Needed per month = still to sell divided by the months left, this month included. Green up to 1.1 times the pace, yellow up to 2 times, red above.'));
+      return;
+    }
+    const arr = mode === 'b' ? r.b : r.p;
+    const tot = mode === 'b' ? (r.fyb ? [r.sold, r.fyb] : null) : r.pt;
+    if (!arr) { el.append(mk('p', 'muted', r.name + ' has no ' + (mode === 'b' ? 'BoP' : 'PV I') + '. Pick the other view.')); return; }
+    const t = tp(tot);
+    const strip = mk('div', 'pf-total');
+    const big = mk('div', 'n', t == null ? '—' : t + '%');
+    if (t != null) big.style.color = col(t);
+    const tr = mk('div', 'tr');
+    const bar = mk('div', 'bar2'); const fill = document.createElement('span');
+    fill.style.width = Math.min(t || 0, 100) + '%'; fill.style.background = t == null ? '#b9b9b0' : col(t);
+    bar.append(fill);
+    tr.append(bar, mk('small', '', tot ? tot[0] + ' of ' + tot[1] + (', full year' + (() => { const d = mode === 'b' ? r.bt : r.ptd; return d ? ' · ' + d[0] + ' of ' + d[1] + ', to date' + (tp(d) != null ? ' · ' + tp(d) + '%' : '') + ' (through the last full month)' : ''; })()) : ''));
+    strip.append(big, tr);
+    el.append(strip);
+    const grid = mk('div', 'pf-months');
+    grid.style.gridTemplateColumns = 'repeat(' + arr.length + ',minmax(0,1fr))';
+    arr.forEach((x, i) => {
+      const cell = mk('div', 'pf-m' + (i % 2 ? ' alt' : ''));
+      const plot = mk('div', 'pf-plot');
+      const p = x.sold != null ? pct(x.sold, x.target) : null;
+      if (p != null) {
+        const bh = Math.max(3, Math.min(p, 120) / 120 * H);
+        const line = mk('div', 'pf-100'); line.style.bottom = (100 / 120 * H) + 'px';
+        const b = mk('div', 'pf-bar'); b.style.height = bh + 'px'; b.style.background = col(p);
+        const l = mk('div', 'pf-pct', p + '%'); l.style.bottom = (bh + 3) + 'px';
+        plot.append(line, b, l);
+      } else {
+        plot.append(mk('div', 'pf-dash', x.sold != null ? 'n/a' : '–'));
+      }
+      cell.append(plot, mk('div', 'pf-mn', x.m));
+      cell.append(mk('div', 'pf-ct', x.sold == null ? '' : (x.target > 0 ? x.sold + ' of ' + x.target : x.sold + ' sold')));
+      grid.append(cell);
+    });
+    el.append(grid);
+    el.append(mk('div', 'pf-key', 'Green 90% or more · yellow 50 to 89% · red under 50% · dashed line = 100% · – = not entered yet'));
+  }
+  render();
+}
+
 function render() {
   const france = parseSheet(data.values);
   fillValues(calcSummary(france));
   drawMonthly(document.getElementById('chart_monthly'), calcMonthly(france), calcMonthlyReps(france));
   drawCum(document.getElementById('chart_cum'), calcMonthly(france));
-  drawReps(document.getElementById('reps_chart'), calcReps(france));
-  drawRepMonths(document.getElementById('reps_months'), calcRepMonths(france));
+  drawPerformance(document.getElementById('performance'), calcPerformance(france));
   const u = data.updated ? new Date(data.updated) : null;
   document.getElementById('updated').textContent = u ? 'Data updated ' + u.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) + '. Refreshes by itself every 5 minutes.' : '';
 }
