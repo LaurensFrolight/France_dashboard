@@ -194,7 +194,7 @@ const I18N = {
     aria_m: 'Systems sold per month by rep, with forecasts', aria_c: 'Running total of systems sold against forecasts and last year',
     seg_b: 'Performance versus BoP', seg_p: 'Performance versus PV I (12/26)', seg_n: 'Needed per month',
     no_bop: 'no BoP', no_pv: 'no PV I', no_bop_set: 'no BoP set', no_pv_set: 'no PV I set',
-    of: (a, b) => a + ' of ' + b, full_year: ', full year', to_date: ', to date', per_month: ' / month',
+    of: (a, b) => a + ' of ' + b, full_year: ', full year', to_date: (m) => ', ' + ml('Jul') + ' to ' + ml(m), per_month: ' / month',
     needed_pv: 'needed per month for PV I', pace_now: (v) => 'current pace: ' + v + ' / month',
     versus: (lab) => 'Versus ' + lab, no_set: (lab, n) => 'No ' + lab + ' set for ' + n + '.',
     sold_to_go: (s, tg, rest, left) => s + ' of ' + tg + ' sold, ' + rest + ' to go in ' + left + ' months',
@@ -225,7 +225,7 @@ const I18N = {
     aria_m: 'Systèmes vendus par mois et par commercial, avec les prévisions', aria_c: "Cumul des systèmes vendus par rapport aux prévisions et à l'an dernier",
     seg_b: 'Performance par rapport au BoP', seg_p: 'Performance par rapport au PV I (12/26)', seg_n: 'Nécessaire par mois',
     no_bop: 'pas de BoP', no_pv: 'pas de PV I', no_bop_set: 'BoP non défini', no_pv_set: 'PV I non défini',
-    of: (a, b) => a + ' sur ' + b, full_year: ', année complète', to_date: ', à ce jour', per_month: ' / mois',
+    of: (a, b) => a + ' sur ' + b, full_year: ', année complète', to_date: (m) => ', ' + ml('Jul').toLowerCase() + ' à ' + ml(m).toLowerCase(), per_month: ' / mois',
     needed_pv: 'requis par mois, PV I', pace_now: (v) => 'rythme actuel : ' + v + ' / mois',
     versus: (lab) => 'Par rapport au ' + lab, no_set: (lab, n) => 'Pas de ' + lab + ' défini pour ' + n + '.',
     sold_to_go: (s, tg, rest, left) => s + ' vendus sur ' + tg + ', ' + rest + ' restants en ' + left + ' mois',
@@ -654,11 +654,11 @@ function drawPerformance(el, rows) {
       if (mode === 'b') {
         const v = r.fyb ? pct(r.sold, r.fyb) : null;
         big = v == null ? tx('no_bop') : v + '%'; color = v == null ? '#8a8f86' : col(v);
-        small = r.fyb ? tx('of', r.sold, r.fyb) + tx('full_year') + (r.bt ? '\n' + tx('of', r.bt[0], r.bt[1]) + tx('to_date') + (tp(r.bt) != null ? ' · ' + tp(r.bt) + '%' : '') : '') : tx('no_bop_set');
+        small = r.fyb ? tx('of', r.sold, r.fyb) + tx('full_year') + (r.bt ? '\n' + tx('of', r.bt[0], r.bt[1]) + tx('to_date', L[r.done - 1]) + (tp(r.bt) != null ? ' · ' + tp(r.bt) + '%' : '') : '') : tx('no_bop_set');
       } else if (mode === 'p') {
         const v = tp(r.pt);
         big = v == null ? tx('no_pv') : v + '%'; color = v == null ? '#8a8f86' : col(v);
-        small = r.pt ? tx('of', r.pt[0], r.pt[1]) + tx('full_year') + (r.ptd ? '\n' + tx('of', r.ptd[0], r.ptd[1]) + tx('to_date') + (tp(r.ptd) != null ? ' · ' + tp(r.ptd) + '%' : '') : '') : tx('no_pv_set');
+        small = r.pt ? tx('of', r.pt[0], r.pt[1]) + tx('full_year') + (r.ptd ? '\n' + tx('of', r.ptd[0], r.ptd[1]) + tx('to_date', L[r.done - 1]) + (tp(r.ptd) != null ? ' · ' + tp(r.ptd) + '%' : '') : '') : tx('no_pv_set');
       } else {
         if (r.fyp) {
           const pace = r.done > 0 ? r.sold / r.done : 0;
@@ -727,7 +727,7 @@ function drawPerformance(el, rows) {
     const bar = mk('div', 'bar2'); const fill = document.createElement('span');
     fill.style.width = Math.min(t || 0, 100) + '%'; fill.style.background = t == null ? '#b9b9b0' : col(t);
     bar.append(fill);
-    tr.append(bar, mk('small', '', tot ? tx('of', tot[0], tot[1]) + (tx('full_year') + (() => { const d = mode === 'b' ? r.bt : r.ptd; return d ? ' · ' + tx('of', d[0], d[1]) + tx('to_date') + (tp(d) != null ? ' · ' + tp(d) + '%' : '') + ' ' + tx('thru_last') : ''; })()) : ''));
+    tr.append(bar, mk('small', '', tot ? tx('of', tot[0], tot[1]) + (tx('full_year') + (() => { const d = mode === 'b' ? r.bt : r.ptd; return d ? ' · ' + tx('of', d[0], d[1]) + tx('to_date', L[r.done - 1]) + (tp(d) != null ? ' · ' + tp(d) + '%' : '') : ''; })()) : ''));
     strip.append(big, tr);
     el.append(strip);
     const grid = mk('div', 'pf-months');
